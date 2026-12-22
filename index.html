@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S.AFHAM AI Studio — AI Videos & Professional Websites</title>
+<meta name="description" content="S.AFHAM AI Studio: AI videos, stickman Shorts, animated stories aur professional business websites. Developed by S.AFHAM.">
+<style>
+:root{
+  --bg:#070812; --bg2:#0d0f24; --card:#12142e; --card2:#171a3a;
+  --text:#f4f5ff; --muted:#a7aad1; --line:rgba(255,255,255,.09);
+  --violet:#7c5cff; --blue:#2ea6ff; --cyan:#25e6c8; --gold:#ffc857; --pink:#ff5c9e;
+  --grad:linear-gradient(92deg,var(--violet),var(--blue) 55%,var(--cyan));
+  --radius:20px; --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{width:min(1180px,92%);margin:0 auto}
+::selection{background:var(--violet);color:#fff}
+
+/* background glow */
+.glow{position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(700px 420px at 12% -5%,rgba(124,92,255,.35),transparent 60%),
+ radial-gradient(700px 420px at 92% 8%,rgba(46,166,255,.28),transparent 60%),
+ radial-gradient(800px 520px at 50% 115%,rgba(37,230,200,.14),transparent 60%),
+ linear-gradient(180deg,var(--bg),var(--bg2))}
+.grid-bg{position:fixed;inset:0;z-index:-1;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(7,8,18,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.3px}
+.logo-mark{width:44px;height:44px;border-radius:13px;background:var(--grad);display:grid;place-items:center;font-size:20px;box-shadow:0 10px 28px rgba(124,92,255,.5)}
+.logo small{display:block;font-weight:600;color:var(--muted);letter-spacing:2.5px;font-size:10px;text-transform:uppercase}
+nav.links{display:flex;gap:28px;color:var(--muted);font-weight:600;font-size:15px}
+nav.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;font-weight:800;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.25s}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 14px 34px rgba(80,110,255,.45)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(80,110,255,.6)}
+.btn-ghost{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.menu-btn{display:none;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;border-radius:10px;padding:9px 13px;font-size:18px;cursor:pointer}
+
+/* hero */
+.hero{padding:84px 0 70px;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05);color:var(--cyan);font-weight:700;font-size:13px;letter-spacing:.4px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.06;letter-spacing:-1.5px;margin:22px 0 18px;font-weight:900}
+h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--muted);font-size:18px;max-width:560px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 38px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center}
+.stat b{font-size:24px;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:12.5px;font-weight:600}
+
+/* hero visual (pure CSS dashboard) */
+.visual{position:relative}
+.dash{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow);transform:rotate(1.2deg)}
+.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.dash-top span{color:var(--muted);font-size:13px;font-weight:700}
+.screen{border-radius:18px;padding:26px 22px;background:
+ radial-gradient(340px 200px at 85% 0%,rgba(255,200,87,.35),transparent 60%),
+ radial-gradient(380px 240px at 0% 100%,rgba(124,92,255,.55),transparent 65%),
+ linear-gradient(140deg,#1b1e45,#101331);border:1px solid var(--line);min-height:250px;display:flex;flex-direction:column;justify-content:flex-end}
+.screen .play{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:24px;margin-bottom:auto;backdrop-filter:blur(6px)}
+.screen h3{font-size:26px;letter-spacing:.5px}
+.screen p{color:#cfd2ff;font-size:14px}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;width:72%;border-radius:99px;background:var(--grad);animation:fill 3.2s ease-in-out infinite alternate}
+@keyframes fill{from{width:38%}to{width:88%}}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.chip{font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted)}
+.float-card{position:absolute;background:rgba(18,20,46,.92);border:1px solid var(--line);border-radius:16px;padding:13px 17px;box-shadow:var(--shadow);font-weight:800;font-size:14px;animation:float 5s ease-in-out infinite}
+.float-card small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+.fc1{top:-24px;right:6px}.fc2{bottom:-22px;left:-8px;animation-delay:1.4s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);background:rgba(255,255,255,.03);overflow:hidden;padding:15px 0}
+.marquee-track{display:flex;gap:44px;white-space:nowrap;font-weight:800;letter-spacing:1.5px;color:var(--muted);animation:scroll 26s linear infinite;width:max-content}
+.marquee-track b{color:var(--cyan)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:88px 0}
+.kicker{color:var(--cyan);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:12.5px}
+h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:-1px;line-height:1.15;margin:12px 0 14px;font-weight:900}
+.sub{color:var(--muted);max-width:680px;font-size:17px}
+.center{text-align:center}.center .sub{margin:0 auto}
+.grid{display:grid;gap:22px;margin-top:46px}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.55);box-shadow:var(--shadow)}
+.card .icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:18px;background:rgba(124,92,255,.16);border:1px solid rgba(124,92,255,.35)}
+.card h3{font-size:20px;margin-bottom:9px}
+.card p{color:var(--muted);font-size:15px}
+.card ul{list-style:none;margin-top:15px;color:var(--muted);font-size:14.5px}
+.card li{padding:5px 0 5px 24px;position:relative}
+.card li::before{content:"✓";position:absolute;left:0;color:var(--cyan);font-weight:900}
+
+/* portfolio */
+.work{padding:0}
+.thumb{height:200px;position:relative;display:flex;align-items:flex-end;padding:20px;overflow:hidden}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(4,5,14,.82))}
+.thumb .tag{position:relative;z-index:2;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);padding:6px 13px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.6px}
+.thumb .big{position:absolute;right:16px;top:8px;font-size:92px;opacity:.9;filter:drop-shadow(0 16px 24px rgba(0,0,0,.45))}
+.t-veg{background:radial-gradient(320px 200px at 80% 0%,rgba(255,200,87,.6),transparent 60%),linear-gradient(140deg,#14532d,#166534 55%,#052e16)}
+.t-rise{background:radial-gradient(320px 200px at 80% 0%,rgba(46,166,255,.65),transparent 60%),linear-gradient(140deg,#0b1026,#172554 60%,#020617)}
+.t-edu{background:radial-gradient(320px 200px at 80% 0%,rgba(255,92,158,.5),transparent 60%),linear-gradient(140deg,#3b0764,#1e3a8a 60%,#0f172a)}
+.work-body{padding:24px 26px 28px}
+.work-body h3{font-size:20px;margin-bottom:8px}
+.work-body p{color:var(--muted);font-size:15px;margin-bottom:18px}
+.watch{font-weight:800;color:var(--cyan);display:inline-flex;gap:8px;align-items:center}
+.watch:hover{gap:13px}
+
+/* process */
+.steps{counter-reset:step}
+.step{padding-top:34px}
+.step::before{counter-increment:step;content:"0" counter(step);position:absolute;top:22px;right:26px;font-size:44px;font-weight:900;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22)}
+.step .icon{background:rgba(37,230,200,.12);border-color:rgba(37,230,200,.35)}
+
+/* pricing */
+.price-card{text-align:left}
+.price-card.featured{border-color:var(--violet);background:linear-gradient(165deg,#241d55,#141736);transform:scale(1.03)}
+.price-card.featured:hover{transform:scale(1.03) translateY(-6px)}
+.pop{position:absolute;top:20px;right:20px;background:var(--grad);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:1px;padding:6px 12px;border-radius:999px}
+.amount{font-size:40px;font-weight:900;margin:14px 0 4px}
+.amount small{font-size:15px;color:var(--muted);font-weight:600}
+.price-card .btn{width:100%;justify-content:center;margin-top:24px}
+.note{color:var(--muted);text-align:center;margin-top:26px;font-size:14.5px}
+
+/* faq */
+.faq{max-width:820px;margin:44px auto 0;display:grid;gap:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
+summary{cursor:pointer;font-weight:800;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cyan);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:12px;font-size:15px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:46px;align-items:start}
+form{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow)}
+label{display:block;font-weight:700;font-size:14px;margin:18px 0 8px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:13px;padding:14px 16px;color:var(--text);font:inherit;font-size:15px;outline:none;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(124,92,255,.18)}
+select option{background:var(--card2)}
+textarea{min-height:118px;resize:vertical}
+form .btn{width:100%;justify-content:center;margin-top:24px}
+.copied{display:none;margin-top:15px;background:rgba(37,230,200,.12);border:1px solid rgba(37,230,200,.4);color:var(--cyan);border-radius:12px;padding:12px 16px;font-weight:700;font-size:14px;text-align:center}
+.contact-points{display:grid;gap:16px;margin-top:30px}
+.point{display:flex;gap:15px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.point .icon{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:21px;background:rgba(46,166,255,.14);border:1px solid rgba(46,166,255,.35)}
+.point b{display:block}.point span{color:var(--muted);font-size:14.5px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:52px 0 34px;background:rgba(255,255,255,.02)}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.foot p{color:var(--muted);max-width:380px;margin-top:14px;font-size:14.5px}
+.foot h4{margin-bottom:14px}
+.foot a{display:block;color:var(--muted);padding:5px 0;font-size:14.5px}
+.foot a:hover{color:#fff}
+.credit{margin-top:42px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.credit b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;padding-top:56px}
+  .g3{grid-template-columns:1fr 1fr}
+  .contact{grid-template-columns:1fr}
+  nav.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(10,11,26,.97);border-bottom:1px solid var(--line);padding:10px 4%}
+  nav.links.open{display:flex}
+  nav.links a{padding:13px 6px;border-top:1px solid var(--line)}
+  .menu-btn{display:block}
+  .nav .btn{display:none}
+  .price-card.featured{transform:none}
+}
+@media(max-width:620px){
+  .g3,.g2{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  section{padding:62px 0}
+  .fc1{top:-16px}.fc2{left:0}
+  .dash{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="grid-bg"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">S</span><span>S.AFHAM<small>AI Studio</small></span></a>
+    <nav class="links" id="navLinks">
+      <a href="#services">Services</a><a href="#work">Portfolio</a><a href="#process">Process</a>
+      <a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="#contact">Project Start Karo →</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div>
+      <span class="badge"><i></i> AI Videos • Websites • Shorts — Abhi Trending</span>
+      <h1>Hum banate hain <span class="grad">AI videos</span> aur <span class="grad">professional websites</span> jo log yaad rakhen.</h1>
+      <p class="lead">S.AFHAM AI Studio — stickman motivational Shorts, animated stories, AI scenes aur business websites. Ek hi jagah, professional level par, ready to publish.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#work">▶ Hamara Kaam Dekho</a>
+        <a class="btn btn-ghost" href="#pricing">Packages Dekho</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-count="15">0</b><span>Videos Published</span></div>
+        <div class="stat"><b data-count="8">0</b><span>Websites Built</span></div>
+        <div class="stat"><b data-count="5">0</b><span>AI Tools Combined</span></div>
+        <div class="stat"><b>100%</b><span>Ready to Publish</span></div>
+      </div>
+    </div>
+    <div class="visual reveal">
+      <div class="float-card fc1">🔥 Montagem Phonk<small>Stickman Shorts style</small></div>
+      <div class="dash">
+        <div class="dash-top"><div class="dots"><i></i><i></i><i></i></div><span>S.AFHAM Studio — Live Project</span></div>
+        <div class="screen">
+          <div class="play">▶</div>
+          <h3>RISE ABOVE</h3>
+          <p>Your Future Is Your Responsibility</p>
+          <div class="bar"><i></i></div>
+        </div>
+        <div class="chips"><span class="chip">🎬 AI Scenes</span><span class="chip">🎵 CapCut Montagem</span><span class="chip">📱 9:16 Vertical</span><span class="chip">✨ 60fps</span></div>
+      </div>
+      <div class="float-card fc2">🥕 Vegetable World<small>2 minute animated film</small></div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee">
+    <span>AI VIDEO <b>✦</b></span><span>STICKMAN SHORTS <b>✦</b></span><span>MONTAGEM PHONK <b>✦</b></span><span>ANIMATED STORIES <b>✦</b></span><span>BUSINESS WEBSITES <b>✦</b></span><span>ORDERS DASHBOARD <b>✦</b></span><span>EDTECH PLATFORMS <b>✦</b></span><span>YOUTUBE READY <b>✦</b></span>
+  </div></div>
+
+  <!-- SERVICES -->
+  <section id="services"><div class="wrap">
+    <div class="center reveal"><span class="kicker">Services</span>
+      <h2>Jo chahiye, professional level par</h2>
+      <p class="sub">Chhoti si Short ho ya poori business website — har kaam complete, polished aur publish-ready milta hai.</p></div>
+    <div class="grid g3">
+      <article class="card reveal"><div class="icon">🎬</div><h3>AI Video Creation</h3>
+        <p>Google Flow aur AI tools se cinematic scenes, phir professional editing, music aur subtitles ke saath.</p>
+        <ul><li>9:16 vertical Shorts / Reels</li><li>Scene-by-scene story</li><li>English / Roman Urdu captions</li></ul></article>
+      <article class="card reveal"><div class="icon">🦾</div><h3>Stickman Motivational Shorts</h3>
+        <p>Dark dramatic glowing stickman, big bold text, smooth 60fps animation aur montagem phonk beat.</p>
+        <ul><li>No voiceover, sirf beat</li><li>Motivation vs Discipline style</li><li>CapCut montagem sound</li></ul></article>
+      <article class="card reveal"><div class="icon">🥕</div><h3>Animated Stories</h3>
+        <p>Vegetable World jaisi full animated films — characters, dialogue, music aur moral ending ke saath.</p>
+        <ul><li>2 minute tak ki film</li><li>Har character ki alag voice</li><li>Subtitles included</li></ul></article>
+      <article class="card reveal"><div class="icon">🌐</div><h3>Professional Websites</h3>
+        <p>Restaurant, shop ya studio — premium design, menu/catalog, prices aur WhatsApp order button.</p>
+        <ul><li>Mobile responsive</li><li>Canva-style graphics</li><li>Fast loading pages</li></ul></article>
+      <article class="card reveal"><div class="icon">🛒</div><h3>Orders Website + Admin</h3>
+        <p>Customer website se order kare, order owner ke dashboard mein save ho. PIN-locked admin panel.</p>
+        <ul><li>Orders dashboard</li><li>Menu / price control</li><li>Sales stats</li></ul></article>
+      <article class="card reveal"><div class="icon">🎓</div><h3>EdTech &amp; Learning Apps</h3>
+        <p>EduVerse 3D aur StudyHub Pro jaisi learning websites — quiz, 3D studio, dashboard aur analytics.</p>
+        <ul><li>Interactive quiz</li><li>Student dashboard</li><li>AI study assistant</li></ul></article>
+    </div>
+  </div></section>
+
+  <!-- PORTFOLIO -->
+  <section id="work" style="padding-top:10px"><div class="wrap">
+    <div class="center reveal"><span class="kicker">Portfolio</span>
+      <h2>Asal kaam, asal links</h2>
+      <p class="sub">Ye demo nahi hain — ye wohi videos aur website hain jo live publish ho chuki hain.</p></div>
+    <div class="grid g3">
+      <article class="card work reveal">
+        <div class="thumb t-veg"><span class="big">🥕</span><span class="tag">ANIMATED FILM • 2 MIN</span></div>
+        <div class="work-body"><h3>Vegetable World</h3>
+          <p>Tommy Tomato, Charlie Carrot, Peter Potato aur Bro Broccoli ki magical kitchen adventure. English dialogue, subtitles aur moral: Together We Are Strong!</p>
+          <a class="watch" href="https://youtube.com/shorts/J91R6FfkG2k" target="_blank" rel="noopener">▶ YouTube par dekho →</a></div>
+      </article>
+      <article class="card work reveal">
+        <div class="thumb t-rise"><span class="big">🔥</span><span class="tag">STICKMAN • MONTAGEM</span></div>
+        <div class="work-body"><h3>RISE ABOVE</h3>
+          <p>40 second cinematic stickman Short — loneliness se victory tak, AI scenes aur asal CapCut montagem phonk ke saath.</p>
+          <a class="watch" href="https://youtube.com/shorts/fRCeiaLGQw8" target="_blank" rel="noopener">▶ YouTube par dekho →</a></div>
+      </article>
+      <article class="card work reveal">
+        <div class="thumb t-edu"><span class="big">🪐</span><span class="tag">EDTECH WEBSITE • LIVE</span></div>
+        <div class="work-body"><h3>EduVerse 3D</h3>
+          <p>Interactive 3D learning platform — 5 modules, 3D Studio, quiz aur online store. Netlify par live, koi bhi khol sakta hai.</p>
+          <a class="watch" href="https://eduverse3d-pro.netlify.app/" target="_blank" rel="noopener">🌐 Live website kholo →</a></div>
+      </article>
+    </div>
+  </div></section>
+
+  <!-- PROCESS -->
+  <section id="process" style="padding-top:10px"><div class="wrap">
+    <div class="center reveal"><span class="kicker">Process</span>
+      <h2>Sirf 4 steps mein tayyar</h2>
+      <p class="sub">Tum bas idea batao, baqi saara kaam studio sambhalta hai.</p></div>
+    <div class="grid g2 steps">
+      <article class="card step reveal"><div class="icon">💡</div><h3>Idea Batao</h3><p>Video ka topic ya website ki details bhejo — script, PRD ya sirf ek line, sab chalega.</p></article>
+      <article class="card step reveal"><div class="icon">🎨</div><h3>Design &amp; Scenes</h3><p>AI tools se scenes aur graphics bante hain, professional style mein jo tumne example mein dikhaya.</p></article>
+      <article class="card step reveal"><div class="icon">✂️</div><h3>Edit &amp; Polish</h3><p>Music, captions, text aur transitions — CapCut montagem ho ya website ki final polish.</p></article>
+      <article class="card step reveal"><div class="icon">🚀</div><h3>Publish Ready</h3><p>Final file ya live link milta hai, title aur caption ke saath. Bas upload karo aur dekho.</p></article>
+    </div>
+  </div></section>
+
+  <!-- PRICING -->
+  <section id="pricing" style="padding-top:10px"><div class="wrap">
+    <div class="center reveal"><span class="kicker">Pricing</span>
+      <h2>Saaf packages, koi chhupa charge nahi</h2>
+      <p class="sub">50% advance, baqi kaam complete hone par. Pehle demo dekh lo, phir faisla karo.</p></div>
+    <div class="grid g3">
+      <article class="card price-card reveal"><h3>Basic Website</h3>
+        <div class="amount">Rs. 8,000 <small>/ website</small></div>
+        <p>Chhoti shop ya restaurant ke liye perfect start.</p>
+        <ul><li>Menu / catalog photos ke saath</li><li>Prices, address aur timing</li><li>WhatsApp order button</li><li>Mobile responsive design</li></ul>
+        <button class="btn btn-ghost pkg-btn" data-pkg="Basic Website — Rs. 8,000">Ye Package Chahiye</button></article>
+      <article class="card price-card featured reveal"><span class="pop">SAB SE POPULAR</span><h3>Orders Wali Website</h3>
+        <div class="amount">Rs. 15,000 <small>/ website</small></div>
+        <p>Website se orders, owner ke dashboard mein.</p>
+        <ul><li>Basic package ki sab cheezen</li><li>Website par order system</li><li>Orders dashboard + sales stats</li><li>PIN-locked admin panel</li></ul>
+        <button class="btn btn-primary pkg-btn" data-pkg="Orders Wali Website — Rs. 15,000">Ye Package Chahiye</button></article>
+      <article class="card price-card reveal"><h3>Full Shop Website</h3>
+        <div class="amount">Rs. 25,000 <small>/ website</small></div>
+        <p>Poori dukaan online — mini mart level.</p>
+        <ul><li>90+ items, har item ki image</li><li>Categories aur search</li><li>Cart aur checkout</li><li>Full admin control</li></ul>
+        <button class="btn btn-ghost pkg-btn" data-pkg="Full Shop Website — Rs. 25,000">Ye Package Chahiye</button></article>
+    </div>
+    <p class="note">🎬 AI video / Short ki price topic aur length par depend karti hai — contact form mein likh do, saaf rate mil jayega.</p>
+  </div></section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:10px"><div class="wrap">
+    <div class="center reveal"><span class="kicker">FAQ</span><h2>Aksar poochhe jaane wale sawaal</h2></div>
+    <div class="faq">
+      <details class="reveal"><summary>Video kitne din mein tayyar hoti hai?</summary><p>Ek Short aam tor par usi din tayyar ho jati hai. Lambi animated film ya zyada scenes wali video mein 1–2 din lag sakte hain, kyunke quality par compromise nahi hota.</p></details>
+      <details class="reveal"><summary>Kya website doosre log bhi khol sakenge?</summary><p>Haan. Website live hosting par lagti hai, link jis ko bhi bhejo woh apne phone par khol sakta hai — bilkul EduVerse 3D ki tarah jo abhi live hai.</p></details>
+      <details class="reveal"><summary>Payment kaise hoti hai?</summary><p>50% advance kaam shuru karne se pehle, baqi 50% jab final video ya website mil jaye. Pehle demo dekh kar tasalli kar lo.</p></details>
+      <details class="reveal"><summary>Mujhe sirf idea hai, script nahi — chalega?</summary><p>Bilkul chalega. Sirf topic bata do, script, scenes, title aur caption studio tayyar kar dega.</p></details>
+      <details class="reveal"><summary>Admin panel sirf owner ko dikhega?</summary><p>Haan. Admin panel PIN se lock hota hai, customers ko sirf shop aur order ka page dikhta hai.</p></details>
+    </div>
+  </div></section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding-top:10px"><div class="wrap contact">
+    <div class="reveal"><span class="kicker">Contact</span>
+      <h2>Apna project shuru karo</h2>
+      <p class="sub">Form bharo, message tayyar ho kar copy ho jayega — phir WhatsApp par paste karke bhej do. Koi lambi baat nahi, seedha kaam.</p>
+      <div class="contact-points">
+        <div class="point"><div class="icon">⚡</div><div><b>Fast Delivery</b><span>Shorts usi din, websites chand din mein.</span></div></div>
+        <div class="point"><div class="icon">🎯</div><div><b>Professional Level</b><span>Halki ya bachon wali cheez nahi — agency quality.</span></div></div>
+        <div class="point"><div class="icon">🤝</div><div><b>Demo Pehle</b><span>Kaam dekh kar pasand aaye tab hi aage barho.</span></div></div>
+      </div>
+    </div>
+    <form id="contactForm" class="reveal">
+      <label for="name">Tumhara Naam</label>
+      <input id="name" type="text" placeholder="Masalan: Ahmed" required>
+      <label for="service">Kya banwana hai?</label>
+      <select id="service">
+        <option>AI Video / Short</option><option>Stickman Motivational Short</option>
+        <option>Animated Story Film</option><option>Basic Website — Rs. 8,000</option>
+        <option>Orders Wali Website — Rs. 15,000</option><option>Full Shop Website — Rs. 25,000</option>
+        <option>Kuch Aur</option>
+      </select>
+      <label for="details">Details likho</label>
+      <textarea id="details" placeholder="Topic, shop ka naam, ya jo bhi zehen mein hai..."></textarea>
+      <button class="btn btn-primary" type="submit">📋 Message Tayyar Karke Copy Karo</button>
+      <div class="copied" id="copied">✓ Message copy ho gaya! Ab WhatsApp par paste karke bhej do.</div>
+    </form>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><a class="logo" href="#top"><span class="logo-mark">S</span><span>S.AFHAM<small>AI Studio</small></span></a>
+      <p>AI videos, animated stories aur professional websites — ek hi studio se, publish-ready quality mein.</p></div>
+    <div><h4>Services</h4><a href="#services">AI Videos</a><a href="#services">Stickman Shorts</a><a href="#services">Websites</a><a href="#services">EdTech Apps</a></div>
+    <div><h4>Kaam Dekho</h4>
+      <a href="https://youtube.com/shorts/J91R6FfkG2k" target="_blank" rel="noopener">Vegetable World</a>
+      <a href="https://youtube.com/shorts/fRCeiaLGQw8" target="_blank" rel="noopener">RISE ABOVE</a>
+      <a href="https://eduverse3d-pro.netlify.app/" target="_blank" rel="noopener">EduVerse 3D Live</a></div>
+    <div><h4>Studio</h4><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+  </div>
+  <div class="credit"><span>© 2026 S.AFHAM AI Studio. All rights reserved.</span><span>Developed by <b>S.AFHAM</b></span></div>
+</div></footer>
+
+<script>
+// mobile menu
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+// marquee duplicate for seamless loop
+const mq=document.getElementById('marquee'); mq.innerHTML+=mq.innerHTML;
+
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// animated counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; cio.unobserve(e.target);
+  const target=+e.target.dataset.count; let n=0;
+  const tick=()=>{n+=Math.ceil(target/28); if(n>=target){e.target.textContent=target+'+'}else{e.target.textContent=n;requestAnimationFrame(tick)}};
+  tick();
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+// pricing buttons prefill contact form
+document.querySelectorAll('.pkg-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  const sel=document.getElementById('service');
+  [...sel.options].forEach(o=>{if(o.text===btn.dataset.pkg)sel.value=o.text});
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+}));
+
+// contact form -> copy ready message
+document.getElementById('contactForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=document.getElementById('name').value.trim();
+  const service=document.getElementById('service').value;
+  const details=document.getElementById('details').value.trim();
+  const msg=`Assalam-o-Alaikum S.AFHAM AI Studio! Mera naam ${name} hai. Mujhe ye banwana hai: ${service}.${details?'\nDetails: '+details:''}\nBaraye meharbani rate aur time bata dein. Shukriya!`;
+  try{await navigator.clipboard.writeText(msg);}
+  catch(_){const ta=document.createElement('textarea');ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+  const box=document.getElementById('copied'); box.style.display='block';
+  setTimeout(()=>box.style.display='none',5000);
+});
+</script>
+</body>
+</html>
